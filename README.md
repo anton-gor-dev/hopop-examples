@@ -39,7 +39,7 @@ The key is used in the browser, so visitors can see it; the domain list of the k
 | [`card/`](card/) | Ordinary HTML placed on the photo with found.place. | [open](https://hopop.dev/platform/en/examples/card/?src=gh-examples) |
 | [`three/`](three/) | The pug from the photo comes alive: walk around it, spin it with a finger, tap it to play. Built with three.js. | [open](https://hopop.dev/platform/en/examples/three/?src=gh-examples) |
 | [`aframe/`](aframe/) | An animated scene in HTML tags, no JavaScript of your own. | [open](https://hopop.dev/platform/en/examples/aframe/?src=gh-examples) |
-| [`multi/`](multi/) | most: 2 tracks both pictures, each gets its own label. | [open](https://hopop.dev/platform/en/examples/multi/?src=gh-examples) |
+| [`multi/`](multi/) | Two photos at once: `most: 2` tracks both pictures, each gets its own label. | [open](https://hopop.dev/platform/en/examples/multi/?src=gh-examples) |
 | [`debug/`](debug/) | Outlines, frame rate and losses, plus testing on a recorded clip. | [open](https://hopop.dev/platform/en/examples/debug/?src=gh-examples) |
 | [`react/`](react/) | Start in useEffect, stop on unmount. | [code](https://hopop.dev/platform/en/examples/react/?src=gh-examples) |
 

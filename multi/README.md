@@ -1,6 +1,6 @@
 # Two photos at once
 
-most: 2 tracks both pictures, each gets its own label.
+Two photos at once: `most: 2` tracks both pictures, each gets its own label.
 
 Live version: https://hopop.dev/platform/en/examples/multi/?src=gh-examples
 
