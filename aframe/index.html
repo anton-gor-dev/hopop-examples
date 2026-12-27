@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-Frame - Live Tracker example</title>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script type="module" src="https://hopop.dev/sdk/aframe.js"></script>
+<body style="margin: 0 auto; max-width: 720px">
+<div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden">
+  <a-scene hopop="key: lpk_..." embedded xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
+    <a-entity hopop-target="marker: MARKER_ID">
+      <a-torus color="#5b84ee" radius="0.34" radius-tubular="0.012" position="0 0 0.02"></a-torus>
+      <a-box color="#ffb020" width="0.24" height="0.24" depth="0.24" position="0 0 0.25"
+        animation="property: rotation; to: 360 360 0; dur: 4000; loop: true; easing: linear"></a-box>
+    </a-entity>
+  </a-scene>
+</div>
+</body>
+</html>

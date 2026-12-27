@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two photos at once - Live Tracker example</title>
+<body style="margin: 0 auto; max-width: 720px">
+<div style="position: relative; overflow: hidden">
+  <video id="camera" muted playsinline style="width: 100%; display: block"></video>
+  <div id="pug" style="display: none; align-items: flex-end; justify-content: center; box-sizing: border-box; border: 5px solid #ffb020; font: 600 28px system-ui, sans-serif"><span style="background: #ffb020; color: #0b0f19; padding: 4px 12px">Pug</span></div>
+  <div id="fjord" style="display: none; align-items: flex-end; justify-content: center; box-sizing: border-box; border: 5px solid #5b84ee; font: 600 28px system-ui, sans-serif"><span style="background: #5b84ee; color: #fff; padding: 4px 12px">Fjord</span></div>
+</div>
+<script type="module">
+  import { start } from 'https://hopop.dev/sdk/live-tracker.js'
+
+  const video = document.querySelector('#camera')
+  const labels = {
+    'MARKER_ID': document.querySelector('#pug'),
+    'MARKER_ID_2': document.querySelector('#fjord'),
+  }
+
+  await start({
+    key: 'lpk_...', // several photos at once: Developer plan and up
+    markers: ['MARKER_ID', 'MARKER_ID_2'],
+    most: 2,
+    video,
+    onFrame(found) {
+      for (const [id, label] of Object.entries(labels)) {
+        const photo = found.find((f) => f.marker === id)
+        label.style.display = photo ? 'flex' : 'none'
+        if (photo) photo.place(label, 320, Math.round(320 * photo.aspect))
+      }
+    },
+  }).catch((e) => alert(e.message))
+</script>
+</body>
+</html>

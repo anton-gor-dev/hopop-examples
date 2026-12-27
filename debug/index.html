@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug overlay - Live Tracker example</title>
+<body style="margin: 0 auto; max-width: 720px">
+<div style="position: relative; overflow: hidden">
+  <video id="camera" muted playsinline style="width: 100%; display: block"></video>
+</div>
+<script type="module">
+  import { start } from 'https://hopop.dev/sdk/live-tracker.js'
+  import { debugView } from 'https://hopop.dev/sdk/debug.js'
+
+  const video = document.querySelector('#camera')
+  const dbg = debugView({ video })
+
+  await start({
+    key: 'lpk_...', // your key from the dashboard
+    markers: ['MARKER_ID'], // the id of your photo
+    video,
+    onFrame: [dbg.update], // add your own listeners to the array
+    // No phone at hand: film the printed photo once and replay it instead of the camera
+    // source: 'recording.mp4',
+  }).catch((e) => alert(e.message))
+</script>
+</body>
+</html>

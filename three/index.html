@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 3D pug on your photo - Live Tracker example</title>
+<body style="margin: 0 auto; max-width: 720px">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/" } }
+</script>
+<div style="position: relative; overflow: hidden">
+  <video id="camera" muted playsinline style="width: 100%; display: block"></video>
+</div>
+<script type="module">
+  import { start } from 'https://hopop.dev/sdk/live-tracker.js'
+  import { arView } from 'https://hopop.dev/sdk/three.js'
+  import { pugModel } from './pug-model.js' // the dog: shapes, fur, bones
+  import { pug } from './pug.js' // its behaviour and your gestures
+  import { particles } from './effects.js' // sparkles and hearts
+
+  const video = document.querySelector('#camera')
+  const ar = arView({ video })
+  const dog = pug(ar, pugModel(), particles(ar.renderer))
+  ar.anchor('MARKER_ID').add(dog.object)
+  dog.touch(video.parentElement) // drag to turn, pinch to resize, tap to play
+
+  let drawn = false // a camera frame has just been rendered
+  await start({
+    key: 'lpk_...', // your key from the dashboard
+    markers: ['MARKER_ID'], // the id of your photo
+    video,
+    onFrame(found) {
+      ar.update(found)
+      drawn = true
+    },
+  }).catch((e) => alert(e.message))
+
+  ar.renderer.setAnimationLoop((time) => {
+    dog.update(time / 1000)
+    if (!drawn) ar.render()
+    drawn = false
+  })
+</script>
+</body>
+</html>

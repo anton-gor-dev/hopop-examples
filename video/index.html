@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video on a photo - Live Tracker example</title>
+<body style="margin: 0 auto; max-width: 720px">
+<div style="position: relative; overflow: hidden">
+  <video id="camera" muted playsinline style="width: 100%; display: block"></video>
+</div>
+<script type="module">
+  import { start } from 'https://hopop.dev/sdk/live-tracker.js'
+  import { videoOn } from 'https://hopop.dev/sdk/video.js'
+
+  const video = document.querySelector('#camera')
+  const clip = videoOn({ video, marker: 'MARKER_ID', src: 'clip.mp4' })
+
+  await start({
+    key: 'lpk_...', // your key from the dashboard
+    markers: ['MARKER_ID'], // the id of your photo
+    video,
+    onFrame: clip.update,
+  }).catch((e) => alert(e.message))
+</script>
+</body>
+</html>
